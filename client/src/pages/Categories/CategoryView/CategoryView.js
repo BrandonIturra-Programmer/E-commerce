@@ -7,6 +7,7 @@ import {
   deleteCategoria,
   createCategoria,
 } from '../../../utils/categoriesApi';
+import { deleteProducto } from '../../../utils/productsApi';
 import Header from '../../../components/Header/Header';
 import './CategoryView.css';
 
@@ -69,7 +70,7 @@ function CategoryView() {
 
   const handleEliminarProducto = async (productoId) => {
     if (!window.confirm('¿Eliminar este producto?')) return;
-    await fetch(`/productos/${productoId}`, { method: 'DELETE' });
+    await deleteProducto(productoId);
     setProductos((prev) => prev.filter((p) => p.id !== productoId));
   };
 
