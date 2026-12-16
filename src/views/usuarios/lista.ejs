@@ -1,0 +1,17 @@
+<% titulo = 'Usuarios - MiEcommerce' %>
+
+<h2 class="seccion-titulo">Usuarios</h2>
+
+<% if (usuarios.length === 0) { %>
+  <div class="seccion-vacia">
+    <p>No hay usuarios registrados</p>
+  </div>
+<% } else { %>
+  <ul>
+    <% usuarios.forEach(usuario => { %>
+      <li>
+        <a href="/usuarios/<%= usuario.id %>"><%= usuario.name %></a> - <%= usuario.email %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
