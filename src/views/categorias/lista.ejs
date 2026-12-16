@@ -1,0 +1,18 @@
+<% titulo = 'Categorías - MiEcommerce' %>
+
+<h2 class="seccion-titulo">Categorías</h2>
+
+<% if (categorias.length === 0) { %>
+  <div class="seccion-vacia">
+    <p>No hay categorías cargadas</p>
+  </div>
+<% } else { %>
+  <div class="categorias">
+    <% categorias.forEach(categoria => { %>
+      <a href="/categorias/<%= categoria.id %>" class="categoria-item">
+        <i class="fa-solid fa-tag"></i>
+        <span><%= categoria.nombre %> (<%= categoria.cantidadProductos %>)</span>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
