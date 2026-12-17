@@ -21,9 +21,9 @@
     <i class="fa-solid fa-gamepad"></i>
     <span>Juegos</span>
   </a>
-  <a href="/productos/categoria/Automotor" class="categoria-item">
-    <i class="fa-solid fa-car"></i>
-    <span>Automotor</span>
+  <a href="/productos/categoria/Accesorios" class="categoria-item">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span>Accesorios</span>
   </a>
   <a href="/productos/categoria/Hogar" class="categoria-item">
     <i class="fa-solid fa-house"></i>
@@ -67,7 +67,7 @@
 <div class="productos-horizontal">
   <% sugeridos.forEach(producto => { %>
     <a href="/productos/<%= producto.id %>" class="producto-card-h">
-      <img src="/img/<%= producto.imagen %>" alt="<%= producto.nombre %>"/>
+      <img src="<%= imgSrc(producto.imagen) %>" alt="<%= producto.nombre %>"/>
       <div class="producto-card-h__bottom">
         <div class="producto-card-h__bottom-info">
           <p class="producto-card-h__nombre"><%= producto.nombre %></p>
@@ -88,7 +88,7 @@
   <% masPedidos.forEach(producto => { %>
     <a href="/productos/<%= producto.id %>" class="producto-card-h">
       <div class="producto-card-h__top-badge">TOP</div>
-      <img src="/img/<%= producto.imagen %>" alt="<%= producto.nombre %>"/>
+      <img src="<%= imgSrc(producto.imagen) %>" alt="<%= producto.nombre %>"/>
       <div class="producto-card-h__bottom">
         <div class="producto-card-h__bottom-info">
           <p class="producto-card-h__nombre"><%= producto.nombre %></p>

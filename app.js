@@ -12,6 +12,12 @@ app.set('layout', 'partials/layout');
 app.use(expressLayouts);
 app.use(cors());
 
+// Helper para las vistas: imagen local (/img/archivo.jpg) o URL externa (https://...)
+app.locals.imgSrc = (imagen) => {
+  if (!imagen) return '/img/fallback.jpg';
+  return imagen.startsWith('http') ? imagen : `/img/${imagen}`;
+};
+
 // Archivos estáticos
 app.use(express.static(path.join(__dirname, 'public')));
 

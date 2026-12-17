@@ -4,7 +4,7 @@
 <div class="productos-horizontal">
   <% productos.forEach(producto => { %>
     <a href="/productos/<%= producto.id %>" class="producto-card-h">
-      <img src="/img/<%= producto.imagen %>" alt="<%= producto.nombre %>" onerror="this.src='/img/fallback.jpg'"/>
+      <img src="<%= imgSrc(producto.imagen) %>" alt="<%= producto.nombre %>" onerror="this.src='/img/fallback.jpg'"/>
       <div class="producto-card-h__bottom">
         <div class="producto-card-h__bottom-info">
           <p class="producto-card-h__nombre"><%= producto.nombre %></p>
